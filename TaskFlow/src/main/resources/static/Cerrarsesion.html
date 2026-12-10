@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Sesión cerrada</title>
+    <link rel="stylesheet" href="Cerrarsesion.css">
+</head>
+<body>
+
+    <div class="tarjeta-cierre">
+        <div class="icono-check">✓</div>
+        <h1>¡Sesión cerrada!</h1>
+        <p>Has cerrado tu sesión correctamente. Gracias por utilizar TaskFlow. Esperamos verte nuevamente.</p>
+        <a href="login.html" class="boton-volver">Volver al inicio de sesión</a>
+        <div class="logo-marca-inferior">TASKFLOW</div>
+    </div>
+
+    <script>
+        localStorage.removeItem('tf_usuario_activo');
+    </script>
+</body>
+</html>

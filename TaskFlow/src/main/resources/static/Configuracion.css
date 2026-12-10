@@ -1,0 +1,422 @@
+/* ==========================================
+   CONFIGURACIÓN GENERAL Y MENÚ LATERAL
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #080F1C;
+    color: #FFFFFF;
+    display: flex;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.menu-lateral {
+    width: 220px;
+    background-color: #050A12;
+    padding: 20px;
+    border-right: 1px solid #1E293B;
+    flex-shrink: 0;
+}
+
+.nombre-aplicacion {
+    color: #2563EB;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.titulo-menu {
+    color: #22D3EE;
+    font-size: 12px;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
+
+.opcion-menu {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.opcion-menu:hover:not(.activa) {
+    background-color: #101D32;
+}
+
+.activa {
+    background-color: #2563EB;
+    font-weight: bold;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL Y ENCABEZADO
+   ========================================== */
+.contenido-principal {
+    flex: 1;
+    padding: 25px;
+}
+
+.encabezado {
+    margin-bottom: 25px;
+}
+
+.texto-secundario {
+    color: rgb(192, 192, 192), 191, 189;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ==========================================
+   GRID Y CAJAS DE CONFIGURACIÓN
+   ========================================== */
+.grid-config {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel-caja {
+    background-color: #101D32;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.panel-ancho {
+    grid-column: 1 / -1;
+}
+
+.panel-caja h2 {
+    font-size: 17px;
+}
+
+.sub-desc {
+    margin-bottom: 20px;
+}
+
+.grupo-input {
+    margin-bottom: 16px;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #CBD5E1;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 11px;
+    background-color: #080F1C;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #FFFFFF;
+    outline: none;
+    font-size: 14px;
+}
+
+.grupo-input input:focus {
+    border-color: #2563EB;
+}
+
+.boton-principal {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-principal:hover {
+    background-color: #1D4ED8;
+}
+
+.msg-exito {
+    display: none;
+    color: #00C878;
+    font-size: 13px;
+    margin-left: 12px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   SWITCHES DE PREFERENCIAS
+   ========================================== */
+.opcion-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #080F1C;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #1E293B;
+    margin-bottom: 14px;
+    gap: 15px;
+}
+
+.opcion-switch h4 {
+    font-size: 14px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #334155;
+    transition: 0.3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2563EB;
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* ==========================================
+   GESTIÓN DE DATOS
+   ========================================== */
+.grid-acciones-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.caja-dato {
+    background-color: #080F1C;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.caja-dato h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.caja-dato p {
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.caja-peligro {
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+.btn-secundario {
+    background-color: #101D32;
+    color: #CBD5E1;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-secundario:hover {
+    border-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.btn-peligro {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #EF4444;
+    border: 1px solid #EF4444;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-peligro:hover {
+    background-color: #EF4444;
+    color: #FFFFFF;
+}
+/* ==========================================
+   ADAPTABILIDAD: TABLET (Menos de 1023px)
+   ========================================== */
+@media (max-width: 1023px) {
+    /* Barra lateral reducida */
+    .menu-lateral {
+        width: 160px;
+        padding: 15px 10px;
+    }
+
+    .nombre-aplicacion {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .opcion-menu {
+        font-size: 13px;
+        padding: 9px 8px;
+    }
+
+    /* Ajuste de grillas de 4 a 2 columnas */
+    .grid-kpis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-dashboard,
+    .grid-graficos,
+    .grid-tablas,
+    .grid-ayuda-inferior,
+    .grid-config {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tablero Kanban con desplazamiento horizontal */
+    .tablero-kanban {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 15px;
+    }
+
+    .columna-kanban {
+        min-width: 280px;
+        flex-shrink: 0;
+    }
+}
+
+/* ==========================================
+   ADAPTABILIDAD: CELULAR (Menos de 600px)
+   ========================================== */
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    /* Menú superior apilado y adaptable */
+    .menu-lateral {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1E293B;
+        padding: 12px 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .nombre-aplicacion {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .titulo-menu {
+        display: none;
+    }
+
+    .opcion-menu {
+        margin-bottom: 0;
+        padding: 8px 10px;
+        font-size: 12px;
+        background-color: #101D32;
+    }
+
+    .contenido-principal {
+        padding: 15px;
+    }
+
+    /* Encabezado, buscadores y botones al 100% de ancho */
+    .encabezado,
+    .acciones-header,
+    .barra-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscador,
+    .select-filtro,
+    .boton-principal {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Todas las tarjetas y columnas a 1 sola columna */
+    .grid-kpis,
+    .resumen-equipo,
+    .grid-guias,
+    .grid-acciones-datos,
+    .grid-proyectos,
+    .grid-equipo,
+    .grupo-doble {
+        grid-template-columns: 1fr;
+    }
+
+    /* Una columna del Kanban visible a la vez */
+    .columna-kanban {
+        min-width: 100%;
+    }
+
+    /* Pestañas de estado con scroll horizontal */
+    .tabs-estado {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .tab-btn {
+        white-space: nowrap;
+        min-height: 44px;
+    }
+
+    /* Modales ajustados a pantalla pequeña */
+    .modal-contenido {
+        width: 92%;
+        padding: 20px;
+    }
+}

@@ -1,0 +1,79 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #080F1C;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.tarjeta-cierre {
+    background-color: #101D32;
+    border: 1px solid #263750;
+    border-radius: 14px;
+    padding: 40px 32px 30px;
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.icono-check {
+    width: 56px;
+    height: 56px;
+    background-color: #00C878;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.tarjeta-cierre h1 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+}
+
+.tarjeta-cierre p {
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 26px;
+}
+
+.boton-volver {
+    display: block;
+    width: 100%;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.boton-volver:hover {
+    background-color: #7C3AED;
+}
+
+.logo-marca-inferior {
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 24px;
+}

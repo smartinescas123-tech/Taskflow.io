@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Panel principal</title>
+    <link rel="stylesheet" href="Index.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu activa">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu">Informes</a>
+        <a href="Equipo.html" class="opcion-menu">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Panel principal</h1>
+                <p class="texto-secundario">Bienvenido a TaskFlow. Aquí puedes consultar tu productividad.</p>
+            </div>
+            <div class="acciones-header">
+                <input type="text" id="buscador-main" class="buscador" placeholder="Buscar tareas o proyectos...">
+                <button class="boton-principal" onclick="abrirModalTarea()">+ Nueva tarea</button>
+            </div>
+        </header>
+
+        <!-- TARJETAS DE RESUMEN (KPIs) -->
+        <section class="grid-kpis">
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Tareas pendientes</span>
+                <span class="kpi-numero color-azul" id="kpi-pendientes">0</span>
+                <span class="texto-secundario">Tareas por realizar</span>
+            </div>
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">En progreso</span>
+                <span class="kpi-numero color-morado" id="kpi-progreso">0</span>
+                <span class="texto-secundario">Actualmente trabajando</span>
+            </div>
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Completadas</span>
+                <span class="kpi-numero color-verde" id="kpi-completadas">0</span>
+                <span class="texto-secundario">Tareas finalizadas</span>
+            </div>
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Próximas a vencer</span>
+                <span class="kpi-numero color-cian" id="kpi-vencer">0</span>
+                <span class="texto-secundario">Requieren atención</span>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR DIVIDIDA EN 2 COLUMNAS -->
+        <section class="grid-dashboard">
+            <!-- Columna Izquierda -->
+            <div class="columna-izquierda">
+                <div class="panel-caja">
+                    <h2>Tareas importantes</h2>
+                    <div id="lista-tareas-importantes" class="lista-dinamica"></div>
+                </div>
+
+                <div class="panel-caja">
+                    <h2>Proyectos activos</h2>
+                    <div id="lista-proyectos-activos" class="lista-dinamica"></div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha -->
+            <div class="columna-derecha">
+                <div class="panel-caja">
+                    <h2>Información importante</h2>
+                    
+                    <div class="info-bloque">
+                        <span class="badge badge-alta">Vencimiento</span>
+                        <h4>Entrega próxima</h4>
+                        <p class="texto-secundario" id="info-vencimiento-texto">Cargando...</p>
+                    </div>
+
+                    <div class="info-bloque">
+                        <span class="badge badge-media">Proyecto</span>
+                        <h4>Resumen de proyectos</h4>
+                        <p class="texto-secundario" id="info-proyecto-texto">Cargando...</p>
+                    </div>
+
+                    <div class="info-bloque">
+                        <span class="badge badge-baja">Equipo</span>
+                        <h4>Organización del trabajo</h4>
+                        <p class="texto-secundario">Consulta las tareas asignadas a cada integrante en la sección Equipo.</p>
+                    </div>
+                </div>
+
+                <div class="panel-caja">
+                    <h2>Actividad reciente</h2>
+                    <div id="lista-actividad" class="lista-dinamica"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA CREAR NUEVA TAREA -->
+    <div id="modal-tarea" class="modal-fondo">
+        <div class="modal-contenido">
+            <h3>Crear nueva tarea</h3>
+            <form id="form-tarea">
+                <div class="grupo-input">
+                    <label>Título de la tarea</label>
+                    <input type="text" id="tarea-titulo" required placeholder="Ej. Diseñar pantalla de inicio">
+                </div>
+                <div class="grupo-input">
+                    <label>Proyecto asociado</label>
+                    <select id="tarea-proyecto"></select>
+                </div>
+                <div class="grupo-input">
+                    <label>Prioridad</label>
+                    <select id="tarea-prioridad">
+                        <option value="alta">Alta</option>
+                        <option value="media" selected>Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label>Fecha de entrega</label>
+                    <input type="date" id="tarea-fecha">
+                </div>
+                <div class="modal-botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalTarea()">Cancelar</button>
+                    <button type="submit" class="boton-principal">Guardar tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
