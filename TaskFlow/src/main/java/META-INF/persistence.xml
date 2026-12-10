@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.2" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+	<persistence-unit name="TaskFlow">
+		<class>co.edu.ue.entities.Categoria</class>
+		<class>co.edu.ue.entities.Etiqueta</class>
+		<class>co.edu.ue.entities.EtiquetaUsuario</class>
+		<class>co.edu.ue.entities.Plantilla</class>
+		<class>co.edu.ue.entities.Proyecto</class>
+		<class>co.edu.ue.entities.Tarea</class>
+		<class>co.edu.ue.entities.Usuario</class>
+		<class>co.edu.ue.entities.UsuarioProyecto</class>
+		<class>co.edu.ue.entities.UsuarioTarea</class>
+	</persistence-unit>
+</persistence>
