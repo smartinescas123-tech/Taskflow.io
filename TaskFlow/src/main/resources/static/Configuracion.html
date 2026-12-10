@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Configuración</title>
+    <link rel="stylesheet" href="Configuracion.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu">Informes</a>
+        <a href="Equipo.html" class="opcion-menu">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu activa">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Configuración</h1>
+                <p class="texto-secundario">Administra tu perfil, preferencias de trabajo y respaldo de datos.</p>
+            </div>
+        </header>
+
+        <div class="grid-config">
+            <!-- TARJETA 1: PERFIL DE USUARIO -->
+            <section class="panel-caja">
+                <h2>Perfil de usuario</h2>
+                <p class="texto-secundario sub-desc">Esta información se mostrará en tus saludos y reportes.</p>
+
+                <form id="form-perfil" class="form-config">
+                    <div class="grupo-input">
+                        <label>Nombre completo</label>
+                        <input type="text" id="cfg-nombre" placeholder="Ej. Carlos Mendoza">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Cargo o especialidad</label>
+                        <input type="text" id="cfg-cargo" placeholder="Ej. Líder de Proyectos">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Correo electrónico</label>
+                        <input type="email" id="cfg-correo" placeholder="carlos@taskflow.com">
+                    </div>
+                    <button type="submit" class="boton-principal">Guardar cambios</button>
+                    <span id="msg-perfil-guardado" class="msg-exito">✓ Cambios guardados correctamente</span>
+                </form>
+            </section>
+
+            <!-- TARJETA 2: PREFERENCIAS DE LA APLICACIÓN -->
+            <section class="panel-caja">
+                <h2>Preferencias del espacio de trabajo</h2>
+                <p class="texto-secundario sub-desc">Personaliza cómo se comporta TaskFlow en tu navegador.</p>
+
+                <div class="lista-opciones">
+                    <div class="opcion-switch">
+                        <div>
+                            <h4>Alertas de tareas próximas a vencer</h4>
+                            <p class="texto-secundario">Destacar en el panel las tareas con menos de 3 días para su entrega.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg-alertas" checked onchange="guardarPreferencias()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="opcion-switch">
+                        <div>
+                            <h4>Registro automático de actividad</h4>
+                            <p class="texto-secundario">Guardar historial cada vez que se crea, mueve o completa una tarea.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg-historial" checked onchange="guardarPreferencias()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TARJETA 3: GESTIÓN DE DATOS (BACKUP Y REINICIO) -->
+            <section class="panel-caja panel-ancho">
+                <h2>Gestión de datos y almacenamiento</h2>
+                <p class="texto-secundario sub-desc">Tus tareas, proyectos y equipo se guardan localmente en este navegador.</p>
+
+                <div class="grid-acciones-datos">
+                    <div class="caja-dato">
+                        <h4>Respaldar información (JSON)</h4>
+                        <p class="texto-secundario">Descarga una copia de seguridad con todos tus proyectos, tareas y equipo.</p>
+                        <button type="button" class="btn-secundario" onclick="exportarRespaldoJSON()">Descargar respaldo</button>
+                    </div>
+
+                    <div class="caja-dato">
+                        <h4>Limpiar historial de actividad</h4>
+                        <p class="texto-secundario">Borra únicamente los registros recientes del panel sin afectar tus tareas.</p>
+                        <button type="button" class="btn-secundario" onclick="limpiarSoloActividad()">Limpiar historial</button>
+                    </div>
+
+                    <div class="caja-dato caja-peligro">
+                        <h4>Restablecer aplicación</h4>
+                        <p class="texto-secundario">Elimina permanentemente todas las tareas, proyectos y miembros del equipo.</p>
+                        <button type="button" class="btn-peligro" onclick="reiniciarTodoElSistema()">Borrar todos los datos</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

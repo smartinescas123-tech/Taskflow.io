@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Equipo</title>
+    <link rel="stylesheet" href="Equipo.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu">Informes</a>
+        <a href="Equipo.html" class="opcion-menu activa">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Gestión de equipo</h1>
+                <p class="texto-secundario">Administra los integrantes, roles y carga de tareas asignadas.</p>
+            </div>
+            <div class="acciones-header">
+                <input type="text" id="buscador-equipo" class="buscador" placeholder="Buscar por nombre o rol...">
+                <button class="boton-principal" onclick="abrirModalMiembro()">+ Agregar integrante</button>
+            </div>
+        </header>
+
+        <!-- RESUMEN RÁPIDO DEL EQUIPO -->
+        <section class="resumen-equipo">
+            <div class="tarjeta-resumen">
+                <span class="resumen-titulo">Total de integrantes</span>
+                <span class="resumen-valor color-azul" id="total-miembros">0</span>
+            </div>
+            <div class="tarjeta-resumen">
+                <span class="resumen-titulo">Tareas asignadas al equipo</span>
+                <span class="resumen-valor color-morado" id="total-asignadas-equipo">0</span>
+            </div>
+            <div class="tarjeta-resumen">
+                <span class="resumen-titulo">Tareas sin asignar</span>
+                <span class="resumen-valor color-cian" id="total-sin-asignar">0</span>
+            </div>
+        </section>
+
+        <!-- GRID DE TARJETAS DE INTEGRANTES -->
+        <section id="grid-equipo" class="grid-equipo"></section>
+    </main>
+
+    <!-- MODAL PARA AGREGAR INTEGRANTE -->
+    <div id="modal-miembro" class="modal-fondo">
+        <div class="modal-contenido">
+            <h3>Agregar integrante al equipo</h3>
+                 <form id="form-miembro">
+                <div class="grupo-input">
+                    <label>Nombre y apellido</label>
+                    <input type="text" id="miembro-nombre" required placeholder="Ej. Laura Gómez">
+                </div>
+                <div class="grupo-input">
+                    <label>Tipo de documento</label>
+                    <select id="miembro-area">
+                        <option value="CC">Cédula de Ciudadanía (CC)</option>
+                        <option value="TI">Tarjeta de Identidad (TI)</option>
+                        <option value="CE">Cédula de Extranjería (CE)</option>
+                        <option value="PAS">Pasaporte</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label>Número de documento</label>
+                    <input type="text" id="miembro-rol" required placeholder="Ej. 1001001016">
+                </div>
+                <div class="grupo-input">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="miembro-correo" required placeholder="laura@taskflow.com">
+                </div>
+                <div class="modal-botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalMiembro()">Cancelar</button>
+                    <button type="submit" class="boton-principal">Guardar integrante</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
