@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Mis tareas</title>
+    <link rel="stylesheet" href="Tareas.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu activa">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu">Informes</a>
+        <a href="Equipo.html" class="opcion-menu">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Mis tareas</h1>
+                <p class="texto-secundario">Gestiona, filtra y actualiza el estado de todas tus actividades.</p>
+            </div>
+            <div class="acciones-header">
+                <input type="text" id="buscador-tareas" class="buscador" placeholder="Buscar tarea o proyecto...">
+                <button class="boton-principal" onclick="abrirModalEditarTarea()">+ Nueva tarea</button>
+            </div>
+        </header>
+
+        <!-- BARRA DE FILTROS -->
+        <section class="barra-filtros">
+            <div class="tabs-estado" id="filtros-estado">
+                <button class="tab-btn activo" data-estado="todas">Todas</button>
+                <button class="tab-btn" data-estado="pendiente">Por hacer</button>
+                <button class="tab-btn" data-estado="progreso">En proceso</button>
+                <button class="tab-btn" data-estado="revision">En revisión</button>
+                <button class="tab-btn" data-estado="completada">Completadas</button>
+            </div>
+
+            <select id="filtro-prioridad-tareas" class="select-filtro">
+                <option value="todas">Todas las prioridades</option>
+                <option value="alta">Prioridad alta</option>
+                <option value="media">Prioridad media</option>
+                <option value="baja">Prioridad baja</option>
+            </select>
+        </section>
+
+        <!-- TABLA DE TAREAS -->
+        <section class="panel-tabla">
+            <table class="tabla-tareas">
+                <thead>
+                    <tr>
+                        <th>Tarea</th>
+                        <th>Proyecto</th>
+                        <th>Asignado a</th>
+                        <th>Prioridad</th>
+                        <th>Vencimiento</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-tareas"></tbody>
+            </table>
+            <div id="mensaje-sin-tareas" class="texto-vacio" style="display: none;">
+                No se encontraron tareas con los filtros actuales. Haz clic en "+ Nueva tarea" para crear una.
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL CREAR / EDITAR TAREA -->
+    <div id="modal-tarea-crud" class="modal-fondo">
+        <div class="modal-contenido">
+            <h3 id="titulo-modal-crud">Nueva tarea</h3>
+            <form id="form-tarea-crud">
+                <input type="hidden" id="edit-tarea-id">
+                <div class="grupo-input">
+                    <label>Título de la tarea</label>
+                    <input type="text" id="crud-titulo" required placeholder="Ej. Revisar métricas semanales">
+                </div>
+                <div class="grupo-input">
+                    <label>Proyecto asociado</label>
+                    <select id="crud-proyecto"></select>
+                </div>
+                <div class="grupo-input">
+                    <label>Asignar a (Integrante)</label>
+                    <select id="crud-asignado"></select>
+                </div>
+                <div class="grupo-doble">
+                    <div class="grupo-input">
+                        <label>Prioridad</label>
+                        <select id="crud-prioridad">
+                            <option value="alta">Alta</option>
+                            <option value="media" selected>Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Estado</label>
+                        <select id="crud-estado">
+                            <option value="pendiente">Por hacer</option>
+                            <option value="progreso">En proceso</option>
+                            <option value="revision">En revisión</option>
+                            <option value="completada">Completada</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grupo-input">
+                    <label>Fecha de entrega</label>
+                    <input type="date" id="crud-fecha">
+                </div>
+                <div class="modal-botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalCrud()">Cancelar</button>
+                    <button type="submit" class="boton-principal">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

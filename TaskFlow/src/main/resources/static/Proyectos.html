@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Proyectos</title>
+    <link rel="stylesheet" href="Proyectos.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu activa">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu">Informes</a>
+        <a href="Equipo.html" class="opcion-menu">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Administra tus proyectos</h1>
+                <p class="texto-secundario">Crea proyectos, organiza tus tableros y mueve tareas entre estados.</p>
+            </div>
+            <div class="acciones-header">
+                <input type="text" id="buscador-proyectos" class="buscador" placeholder="Buscar en el tablero...">
+                <select id="filtro-proyecto" class="select-filtro">
+                    <option value="todos">Todos los proyectos</option>
+                </select>
+                <button class="boton-principal" onclick="abrirModalProyecto()">+ Nuevo proyecto</button>
+            </div>
+        </header>
+
+        <!-- LISTA HORIZONTAL DE PROYECTOS CREADOS -->
+        <section class="seccion-proyectos">
+            <h2 class="subtitulo-seccion">Tus proyectos activos</h2>
+            <div id="grid-proyectos-cards" class="grid-proyectos"></div>
+        </section>
+
+        <!-- TABLERO KANBAN DE TAREAS -->
+        <section class="tablero-kanban">
+            <!-- Columna 1: Por hacer -->
+            <div class="columna-kanban">
+                <div class="columna-header">
+                    <div class="columna-titulo">
+                        <span class="punto punto-azul"></span>
+                        <h3>Por hacer</h3>
+                        <span class="contador-columna" id="count-pendiente">0</span>
+                    </div>
+                    <button class="btn-add-mini" onclick="abrirModalTareaConEstado('pendiente')">+ Agregar tarea</button>
+                </div>
+                <div id="col-pendiente" class="lista-cards-kanban"></div>
+            </div>
+
+            <!-- Columna 2: En proceso -->
+            <div class="columna-kanban">
+                <div class="columna-header">
+                    <div class="columna-titulo">
+                        <span class="punto punto-morado"></span>
+                        <h3>En proceso</h3>
+                        <span class="contador-columna" id="count-progreso">0</span>
+                    </div>
+                    <button class="btn-add-mini" onclick="abrirModalTareaConEstado('progreso')">+ Agregar tarea</button>
+                </div>
+                <div id="col-progreso" class="lista-cards-kanban"></div>
+            </div>
+
+            <!-- Columna 3: En revisión -->
+            <div class="columna-kanban">
+                <div class="columna-header">
+                    <div class="columna-titulo">
+                        <span class="punto punto-cian"></span>
+                        <h3>En revisión</h3>
+                        <span class="contador-columna" id="count-revision">0</span>
+                    </div>
+                    <button class="btn-add-mini" onclick="abrirModalTareaConEstado('revision')">+ Agregar tarea</button>
+                </div>
+                <div id="col-revision" class="lista-cards-kanban"></div>
+            </div>
+
+            <!-- Columna 4: Completadas -->
+            <div class="columna-kanban">
+                <div class="columna-header">
+                    <div class="columna-titulo">
+                        <span class="punto punto-verde"></span>
+                        <h3>Completadas</h3>
+                        <span class="contador-columna" id="count-completada">0</span>
+                    </div>
+                    <button class="btn-add-mini" onclick="abrirModalTareaConEstado('completada')">+ Agregar tarea</button>
+                </div>
+                <div id="col-completada" class="lista-cards-kanban"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA CREAR NUEVO PROYECTO -->
+    <div id="modal-proyecto" class="modal-fondo">
+        <div class="modal-contenido">
+            <h3>Crear nuevo proyecto</h3>
+            <form id="form-proyecto">
+                <div class="grupo-input">
+                    <label>Nombre del proyecto</label>
+                    <input type="text" id="proyecto-nombre" required placeholder="Ej. Aplicación móvil">
+                </div>
+                <div class="grupo-input">
+                    <label>Descripción breve</label>
+                    <input type="text" id="proyecto-desc" placeholder="Ej. Rediseño de interfaz y pruebas">
+                </div>
+                <div class="modal-botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalProyecto()">Cancelar</button>
+                    <button type="submit" class="boton-principal">Crear proyecto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CREAR TAREA EN EL TABLERO -->
+    <div id="modal-tarea" class="modal-fondo">
+        <div class="modal-contenido">
+            <h3>Agregar tarea al tablero</h3>
+            <form id="form-tarea">
+                <input type="hidden" id="tarea-estado-inicial" value="pendiente">
+                <div class="grupo-input">
+                    <label>Título de la tarea</label>
+                    <input type="text" id="tarea-titulo" required placeholder="Ej. Entrevista a usuarios">
+                </div>
+                <div class="grupo-input">
+                    <label>Proyecto asociado</label>
+                    <select id="tarea-proyecto"></select>
+                </div>
+                <div class="grupo-input">
+                    <label>Prioridad</label>
+                    <select id="tarea-prioridad">
+                        <option value="alta">Alta</option>
+                        <option value="media" selected>Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label>Fecha de entrega</label>
+                    <input type="date" id="tarea-fecha">
+                </div>
+                <div class="modal-botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalTarea()">Cancelar</button>
+                    <button type="submit" class="boton-principal">Guardar tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
