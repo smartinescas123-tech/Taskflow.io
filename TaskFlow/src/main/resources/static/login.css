@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #080F1C;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.contenedor-login {
+    background-color: #101D32;
+    border: 1px solid #263750;
+    border-radius: 14px;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.logo-marca {
+    color: #22D3EE;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.subtitulo-marca {
+    color: #94A3B8;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.tabs-auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #080F1C;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid #1E293B;
+    margin-bottom: 22px;
+}
+
+.tab-auth {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.tab-auth.activo {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.grupo-input {
+    margin-bottom: 16px;
+}
+
+.grupo-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 13px;
+    color: #CBD5E1;
+    margin-bottom: 6px;
+}
+
+.grupo-input input,
+.grupo-input select {
+    width: 100%;
+    padding: 11px 12px;
+    background-color: #080F1C;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 14px;
+    outline: none;
+}
+
+.grupo-input input:focus,
+.grupo-input select:focus {
+    border-color: #22D3EE;
+}
+
+.boton-principal {
+    width: 100%;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+}
+
+.boton-principal:hover {
+    background-color: #1D4ED8;
+}
+
+.mensaje-error {
+    color: #F43F5E;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+    text-align: center;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Iniciar sesión</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="contenedor-login">
+        <div class="logo-marca">TASKFLOW</div>
+        <p class="subtitulo-marca">Organiza tus proyectos, tareas y equipo en un solo lugar.</p>
+
+        <!-- PESTAÑAS INICIAR SESIÓN / REGISTRARSE -->
+        <div class="tabs-auth">
+            <button type="button" class="tab-auth activo" id="tab-login" onclick="cambiarModoAuth('login')">Iniciar sesión</button>
+            <button type="button" class="tab-auth" id="tab-registro" onclick="cambiarModoAuth('registro')">Crear cuenta</button>
+        </div>
+
+        <!-- FORMULARIO DE INICIO DE SESIÓN -->
+        <form id="form-login" class="form-auth">
+            <div class="grupo-input">
+                <label>Correo electrónico</label>
+                <input type="email" id="login-correo" required placeholder="ejemplo@correo.com">
+            </div>
+            <div class="grupo-input">
+                <label>Número de documento</label>
+                <input type="password" id="login-documento" required placeholder="Ingresa tu documento registrado">
+            </div>
+            <p id="error-login" class="mensaje-error"></p>
+            <button type="submit" class="boton-principal">Ingresar a TaskFlow</button>
+        </form>
+
+        <!-- FORMULARIO DE REGISTRO NUEVO -->
+        <form id="form-registro" class="form-auth" style="display: none;">
+            <div class="grupo-doble">
+                <div class="grupo-input">
+                    <label>Nombre</label>
+                    <input type="text" id="reg-nombre" required placeholder="Tu nombre">
+                </div>
+                <div class="grupo-input">
+                    <label>Apellido</label>
+                    <input type="text" id="reg-apellido" required placeholder="Tu apellido">
+                </div>
+            </div>
+            <div class="grupo-doble">
+                <div class="grupo-input">
+                    <label>Tipo de documento</label>
+                    <select id="reg-tipdoc">
+                        <option value="CC">CC</option>
+                        <option value="TI">TI</option>
+                        <option value="CE">CE</option>
+                        <option value="PAS">Pasaporte</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label>Número de documento</label>
+                    <input type="text" id="reg-numdoc" required placeholder="Ej. 1001001020">
+                </div>
+            </div>
+            <div class="grupo-input">
+                <label>Correo electrónico</label>
+                <input type="email" id="reg-correo" required placeholder="ejemplo@correo.com">
+            </div>
+            <p id="error-registro" class="mensaje-error"></p>
+            <button type="submit" class="boton-principal">Registrarme y entrar</button>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
