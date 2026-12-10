@@ -1,0 +1,418 @@
+/* ==========================================
+   CONFIGURACIÓN GENERAL Y MENÚ LATERAL
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #080F1C;
+    color: #FFFFFF;
+    display: flex;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.menu-lateral {
+    width: 220px;
+    background-color: #050A12;
+    padding: 20px;
+    border-right: 1px solid #1E293B;
+    flex-shrink: 0;
+}
+
+.nombre-aplicacion {
+    color: #2563EB;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.titulo-menu {
+    color: #22D3EE;
+    font-size: 12px;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
+
+.opcion-menu {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.opcion-menu:hover:not(.activa) {
+    background-color: #101D32;
+}
+
+.activa {
+    background-color: #2563EB;
+    font-weight: bold;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL Y ENCABEZADO
+   ========================================== */
+.contenido-principal {
+    flex: 1;
+    padding: 25px;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.texto-secundario {
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.buscador {
+    background-color: #101D32;
+    color: #FFFFFF;
+    border: 1px solid #263750;
+    padding: 10px 14px;
+    border-radius: 8px;
+    width: 280px;
+    outline: none;
+    font-size: 13px;
+}
+
+.buscador:focus {
+    border-color: #2563EB;
+}
+
+/* ==========================================
+   GUÍAS RÁPIDAS SUPERIORES
+   ========================================== */
+.grid-guias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card-guia {
+    background-color: #101D32;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.badge-guia {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #080F1C;
+    margin-bottom: 12px;
+}
+
+.color-azul { color: #3B82F6; border: 1px solid #3B82F6; }
+.color-morado { color: #A855F7; border: 1px solid #A855F7; }
+.color-verde { color: #00C878; border: 1px solid #00C878; }
+
+.card-guia h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+/* ==========================================
+   SECCIÓN INFERIOR: FAQ Y SOPORTE
+   ========================================== */
+.grid-ayuda-inferior {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel-caja {
+    background-color: #101D32;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.panel-caja h2 {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.sub-desc {
+    margin-top: -10px;
+    margin-bottom: 18px;
+}
+
+/* Acordeón FAQ */
+.faq-item {
+    background-color: #080F1C;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.faq-pregunta {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.faq-pregunta:hover {
+    color: #22D3EE;
+}
+
+.faq-icono {
+    color: #2563EB;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.faq-respuesta {
+    display: none;
+    padding: 0 15px 15px;
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.6;
+    border-top: 1px solid #1E293B;
+    padding-top: 12px;
+}
+
+.faq-item.abierto .faq-respuesta {
+    display: block;
+}
+
+.faq-respuesta code {
+    background-color: #101D32;
+    color: #22D3EE;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* Formulario de Soporte */
+.grupo-input {
+    margin-bottom: 16px;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #CBD5E1;
+}
+
+.grupo-input select, .grupo-input textarea {
+    width: 100%;
+    padding: 11px;
+    background-color: #080F1C;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #FFFFFF;
+    outline: none;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.grupo-input select:focus, .grupo-input textarea:focus {
+    border-color: #2563EB;
+}
+
+.boton-principal {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-principal:hover {
+    background-color: #1D4ED8;
+}
+
+.alerta-exito {
+    display: none;
+    background-color: rgba(0, 200, 120, 0.15);
+    border: 1px solid #00C878;
+    color: #00C878;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.texto-vacio {
+    color: #64748B;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
+}
+/* ==========================================
+   ADAPTABILIDAD: TABLET (Menos de 1023px)
+   ========================================== */
+@media (max-width: 1023px) {
+    /* Barra lateral reducida */
+    .menu-lateral {
+        width: 160px;
+        padding: 15px 10px;
+    }
+
+    .nombre-aplicacion {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .opcion-menu {
+        font-size: 13px;
+        padding: 9px 8px;
+    }
+
+    /* Ajuste de grillas de 4 a 2 columnas */
+    .grid-kpis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-dashboard,
+    .grid-graficos,
+    .grid-tablas,
+    .grid-ayuda-inferior,
+    .grid-config {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tablero Kanban con desplazamiento horizontal */
+    .tablero-kanban {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 15px;
+    }
+
+    .columna-kanban {
+        min-width: 280px;
+        flex-shrink: 0;
+    }
+}
+
+/* ==========================================
+   ADAPTABILIDAD: CELULAR (Menos de 600px)
+   ========================================== */
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    /* Menú superior apilado y adaptable */
+    .menu-lateral {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1E293B;
+        padding: 12px 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .nombre-aplicacion {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .titulo-menu {
+        display: none;
+    }
+
+    .opcion-menu {
+        margin-bottom: 0;
+        padding: 8px 10px;
+        font-size: 12px;
+        background-color: #101D32;
+    }
+
+    .contenido-principal {
+        padding: 15px;
+    }
+
+    /* Encabezado, buscadores y botones al 100% de ancho */
+    .encabezado,
+    .acciones-header,
+    .barra-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscador,
+    .select-filtro,
+    .boton-principal {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Todas las tarjetas y columnas a 1 sola columna */
+    .grid-kpis,
+    .resumen-equipo,
+    .grid-guias,
+    .grid-acciones-datos,
+    .grid-proyectos,
+    .grid-equipo,
+    .grupo-doble {
+        grid-template-columns: 1fr;
+    }
+
+    /* Una columna del Kanban visible a la vez */
+    .columna-kanban {
+        min-width: 100%;
+    }
+
+    /* Pestañas de estado con scroll horizontal */
+    .tabs-estado {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .tab-btn {
+        white-space: nowrap;
+        min-height: 44px;
+    }
+
+    /* Modales ajustados a pantalla pequeña */
+    .modal-contenido {
+        width: 92%;
+        padding: 20px;
+    }
+}

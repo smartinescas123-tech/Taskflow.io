@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Informes</title>
+    <link rel="stylesheet" href="Informes.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu activa">Informes</a>
+        <a href="Equipo.html" class="opcion-menu">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Informes y productividad</h1>
+                <p class="texto-secundario">Analiza el rendimiento de tus proyectos, tareas y equipo en tiempo real.</p>
+            </div>
+            <div class="acciones-header">
+                <button class="boton-principal" onclick="exportarInformeCSV()">↓ Exportar reporte (CSV)</button>
+            </div>
+        </header>
+
+        <!-- TARJETAS KPI DE RENDIMIENTO -->
+        <section class="grid-kpis">
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Tasa de cumplimiento</span>
+                <span class="kpi-numero color-verde" id="inf-tasa-cumplimiento">0%</span>
+                <span class="texto-secundario">Tareas completadas del total</span>
+            </div>
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Total de tareas</span>
+                <span class="kpi-numero color-azul" id="inf-total-tareas">0</span>
+                <span class="texto-secundario">Registradas en el sistema</span>
+            </div>
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Proyectos activos</span>
+                <span class="kpi-numero color-morado" id="inf-total-proyectos">0</span>
+                <span class="texto-secundario">En seguimiento actual</span>
+            </div>
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Carga por integrante</span>
+                <span class="kpi-numero color-cian" id="inf-promedio-equipo">0</span>
+                <span class="texto-secundario">Tareas promedio asignadas</span>
+            </div>
+        </section>
+
+        <!-- GRÁFICOS DE DISTRIBUCIÓN -->
+        <section class="grid-graficos">
+            <!-- Distribución por Estado -->
+            <div class="panel-caja">
+                <h2>Distribución por estado</h2>
+                <div id="grafico-estados" class="lista-barras"></div>
+            </div>
+
+            <!-- Distribución por Prioridad -->
+            <div class="panel-caja">
+                <h2>Tareas por prioridad</h2>
+                <div id="grafico-prioridades" class="lista-barras"></div>
+            </div>
+        </section>
+
+        <!-- TABLAS DE RENDIMIENTO -->
+        <section class="grid-tablas">
+            <!-- Tabla de Proyectos -->
+            <div class="panel-caja">
+                <h2>Progreso por proyecto</h2>
+                <table class="tabla-informe">
+                    <thead>
+                        <tr>
+                            <th>Proyecto</th>
+                            <th>Tareas</th>
+                            <th>Completadas</th>
+                            <th>Avance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-inf-proyectos"></tbody>
+                </table>
+            </div>
+
+            <!-- Tabla de Equipo -->
+            <div class="panel-caja">
+                <h2>Rendimiento del equipo</h2>
+                <table class="tabla-informe">
+                    <thead>
+                        <tr>
+                            <th>Integrante</th>
+                            <th>Rol</th>
+                            <th>Asignadas</th>
+                            <th>Completadas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-inf-equipo"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

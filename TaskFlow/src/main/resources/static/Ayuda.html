@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Ayuda</title>
+    <link rel="stylesheet" href="Ayuda.css">
+</head>
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+        <div class="nombre-aplicacion">TASKFLOW</div>
+
+        <div class="titulo-menu">MENÚ</div>
+        <a href="index.html" class="opcion-menu">Panel principal</a>
+        <a href="Tareas.html" class="opcion-menu">Mis tareas</a>
+        <a href="Proyectos.html" class="opcion-menu">Proyectos</a>
+        <a href="Informes.html" class="opcion-menu">Informes</a>
+        <a href="Equipo.html" class="opcion-menu">Equipo</a>
+
+        <div class="titulo-menu">GENERAL</div>
+        <a href="Configuracion.html" class="opcion-menu">Configuración</a>
+        <a href="Ayuda.html" class="opcion-menu activa">Ayuda</a>
+        <a href="Cerrarsesion.html" class="opcion-menu">Cerrar sesión</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        <header class="encabezado">
+            <div>
+                <h1>Centro de ayuda</h1>
+                <p class="texto-secundario">Encuentra guías rápidas, preguntas frecuentes o envía una consulta.</p>
+            </div>
+            <div class="acciones-header">
+                <input type="text" id="buscador-ayuda" class="buscador" placeholder="Buscar en preguntas frecuentes...">
+            </div>
+        </header>
+
+        <!-- GUÍAS RÁPIDAS -->
+        <section class="grid-guias">
+            <div class="card-guia">
+                <span class="badge-guia color-azul">Paso 1</span>
+                <h3>Crea tus proyectos</h3>
+                <p class="texto-secundario">Ve a <strong>Proyectos</strong> y haz clic en "+ Nuevo proyecto" para organizar tus iniciativas.</p>
+            </div>
+            <div class="card-guia">
+                <span class="badge-guia color-morado">Paso 2</span>
+                <h3>Registra tu equipo</h3>
+                <p class="texto-secundario">Añade integrantes en la sección <strong>Equipo</strong> para poder asignarles responsabilidades.</p>
+            </div>
+            <div class="card-guia">
+                <span class="badge-guia color-verde">Paso 3</span>
+                <h3>Gestiona y mide</h3>
+                <p class="texto-secundario">Crea tareas, muévelas en el tablero y revisa los porcentajes automáticos en <strong>Informes</strong>.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR: FAQ Y FORMULARIO -->
+        <section class="grid-ayuda-inferior">
+            <!-- Preguntas Frecuentes (Acordeón) -->
+            <div class="panel-caja">
+                <h2>Preguntas frecuentes</h2>
+                <div id="lista-faq" class="lista-faq">
+                    <div class="faq-item">
+                        <button class="faq-pregunta">
+                            <span>¿Cómo se calcula el porcentaje de avance de un proyecto?</span>
+                            <span class="faq-icono">+</span>
+                        </button>
+                        <div class="faq-respuesta">
+                            <p>TaskFlow calcula automáticamente el porcentaje dividiendo las tareas en estado <strong>Completada</strong> entre el total de tareas asociadas a ese proyecto. Al mover una tarea a "Completadas", la barra de progreso sube al instante.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-pregunta">
+                            <span>¿Dónde se guardan mis tareas y proyectos?</span>
+                            <span class="faq-icono">+</span>
+                        </button>
+                        <div class="faq-respuesta">
+                            <p>Toda tu información se almacena de forma segura en el almacenamiento local (<code>localStorage</code>) de tu navegador. Puedes descargar una copia de seguridad en formato JSON desde la sección <strong>Configuración</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-pregunta">
+                            <span>¿Cómo asigno una tarea a un integrante del equipo?</span>
+                            <span class="faq-icono">+</span>
+                        </button>
+                        <div class="faq-respuesta">
+                            <p>Primero registra al integrante en el módulo <strong>Equipo</strong>. Luego, ve a <strong>Mis tareas</strong>, crea o edita una tarea y selecciónalo en el campo desplegable "Asignar a".</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-pregunta">
+                            <span>¿Qué significa "Próximas a vencer" en el Panel principal?</span>
+                            <span class="faq-icono">+</span>
+                        </button>
+                        <div class="faq-respuesta">
+                            <p>Muestra el conteo de tareas pendientes o en progreso cuya fecha de entrega vence hoy, ya está vencida o faltan 3 días o menos para su límite.</p>
+                        </div>
+                    </div>
+                </div>
+                <p id="sin-resultados-faq" class="texto-vacio" style="display: none;">No se encontraron preguntas que coincidan con tu búsqueda.</p>
+            </div>
+
+            <!-- Formulario de Soporte -->
+            <div class="panel-caja">
+                <h2>Contactar a soporte</h2>
+                <p class="texto-secundario sub-desc">¿Tienes algún problema o sugerencia? Escríbenos aquí.</p>
+
+                <form id="form-soporte">
+                    <div class="grupo-input">
+                        <label>Asunto</label>
+                        <select id="soporte-asunto">
+                            <option value="Duda general">Duda sobre el funcionamiento</option>
+                            <option value="Reportar error">Reportar un error técnico</option>
+                            <option value="Sugerencia">Sugerencia de mejora</option>
+                        </select>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Descripción del mensaje</label>
+                        <textarea id="soporte-mensaje" rows="5" required placeholder="Describe detalladamente tu consulta..."></textarea>
+                    </div>
+                    <button type="submit" class="boton-principal" style="width: 100%;">Enviar consulta</button>
+                    <div id="alerta-soporte" class="alerta-exito">
+                        ✓ Tu mensaje ha sido enviado correctamente. Te responderemos pronto.
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
